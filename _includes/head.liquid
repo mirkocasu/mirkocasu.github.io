@@ -1,0 +1,72 @@
+<!-- Metadata, OpenGraph and Schema.org -->
+{% include metadata.liquid %}
+
+<!-- Bootstrap & MDB -->
+<link rel="stylesheet" href="{{ '/assets/css/bootstrap.min.css' | relative_url | bust_file_cache }}">
+<link rel="stylesheet" href="{{ '/assets/css/mdb.min.css' | relative_url | bust_file_cache }}">
+
+{% if page.profile and page.profile.image %}
+  {% assign preload_profile_path = page.profile.image | prepend: 'assets/img/' %}
+  <link rel="preload" as="image" href="{{ preload_profile_path | relative_url | bust_file_cache }}" fetchpriority="high">
+{% endif %}
+
+<!-- Fonts & Icons -->
+<link
+  rel="preload"
+  href="{{ '/assets/fonts/satoshi/Satoshi-Regular.woff2' | relative_url }}"
+  as="font"
+  type="font/woff2"
+  crossorigin
+>
+<link
+  rel="preload"
+  href="{{ '/assets/fonts/satoshi/Satoshi-Italic.woff2' | relative_url }}"
+  as="font"
+  type="font/woff2"
+  crossorigin
+>
+<link
+  rel="preload"
+  href="{{ '/assets/fonts/satoshi/Satoshi-Bold.woff2' | relative_url }}"
+  as="font"
+  type="font/woff2"
+  crossorigin
+>
+{% assign needs_academicons = false %}
+{% if site.data.socials %}
+  {% for social in site.data.socials %}
+    {% assign social_key = social[0] %}
+    {% assign social_cfg = site.data.social_platforms[social_key] %}
+    {% if social_key != 'scholar_userid' and social_cfg and social_cfg.icon contains 'ai-' %}
+      {% assign needs_academicons = true %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% if needs_academicons %}
+  <link rel="stylesheet" href="{{ '/assets/css/academicons.min.css' | relative_url | bust_file_cache }}">
+{% endif %}
+
+{% if page.layout == 'post' %}
+  <!-- Code Syntax Highlighting -->
+  <link
+    rel="stylesheet"
+    href="{{ '/assets/css/jekyll-pygments-themes-native.css' | relative_url | bust_file_cache }}"
+    id="highlight_theme_dark"
+  >
+{% endif %}
+
+<!-- Styles -->
+{% if site.icon.size <= 4 %}
+  <link
+    rel="shortcut icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>{{ site.icon }}</text></svg>"
+  >
+{% elsif site.icon != blank %}
+  <link rel="shortcut icon" href="{{ site.icon | prepend: '/assets/img/' | relative_url | bust_file_cache}}">
+{% endif %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
+<link rel="canonical" href="{{ page.url | replace:'index.html','' | absolute_url }}">
+
+<!-- Dark Mode & Layout Helpers -->
+<script defer src="{{ '/assets/js/theme.js' | relative_url | bust_file_cache }}"></script>

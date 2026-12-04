@@ -1,0 +1,9 @@
+{%- comment -%} Newest first; keep in sync with the entries marked selected={true} in papers.bib. {%- endcomment -%}
+{%- assign selected_keys = 'casu-etal-2027-diffusion,leotta2026synthforensicsmultigeneratorbenchmarkdetecting,11715963,app14135889,CASU2024301795'
+  | split: ','
+-%}
+<div class="publications">
+  {%- for k in selected_keys %}
+    {% bibliography --group_by none --query @*[key={{ k }}] %}
+  {%- endfor %}
+</div>

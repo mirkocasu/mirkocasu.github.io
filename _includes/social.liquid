@@ -1,0 +1,5 @@
+{% for social in site.data.socials %}
+  {% assign social_platform = social[0] %}
+  {% assign social_value = social[1] %}
+  {% include social/link.liquid platform=social_platform value=social_value %}
+{% endfor %}

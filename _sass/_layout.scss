@@ -1,0 +1,605 @@
+/******************************************************************************
+ * Content
+ ******************************************************************************/
+
+body {
+  padding-bottom: 40px; /* reduce global bottom padding */
+  color: var(--global-text-color);
+  background-color: #0f1114 !important;
+  background-image: none !important;
+  background-size: auto !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: scroll !important;
+  background-blend-mode: normal !important;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    scroll-margin-top: 66px;
+  }
+}
+
+body.fixed-top-nav {
+  // Add some padding for the nav-bar.
+  padding-top: 56px;
+}
+
+body.sticky-bottom-footer {
+  // Remove padding below footer.
+  padding-bottom: 0;
+}
+
+.container {
+  /* Slightly wider central container for better balance */
+  max-width: calc($max-content-width + 80px);
+}
+
+/* Main content wrapper to show glass card */
+.content-glass-wrapper {
+  margin: 1.25rem auto; /* reduce top space so page content sits closer to navbar */
+  padding: 2.25rem;
+  /* prefer light theme solid background where appropriate */
+  /* Make solid background and remove glass effects */
+  background-color: #0f1114 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.content-glass-wrapper,
+.card.glass {
+  color: var(--global-text-color);
+  a {
+    color: var(--global-theme-color);
+  }
+}
+
+html[data-theme="dark"] .content-glass-wrapper,
+html[data-theme="dark"] .card.glass {
+  color: var(--global-text-color);
+}
+
+// Profile
+.profile {
+  img {
+    width: 100%;
+
+    &.rounded-circle {
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+    }
+  }
+}
+
+/* Author metrics - liquid glass cards */
+/* Wrapper that places the section title outside the glass panel */
+.author-metrics-wrap {
+  margin-top: 1.5rem;
+
+  .section-title {
+    margin: 0 0 0.9rem 0;
+    /* restore previous prominent h2 size */
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--global-text-color);
+  }
+
+  #author-metrics {
+    /* Make the large wrapper visually transparent; keep spacing minimal.
+     Borders and background are applied only to the individual metric boxes. */
+    padding: 0.5rem 0;
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .metrics-meta {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--global-muted-color);
+
+      .metrics-meta-section {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+
+      .metrics-meta-section.is-left {
+        text-align: left;
+      }
+
+      .metrics-meta-section.is-right {
+        text-align: right;
+      }
+
+      .metrics-nowrap {
+        display: inline-block;
+        white-space: nowrap;
+      }
+
+      .metrics-source {
+        text-transform: none;
+        color: #5d6062;
+        font-weight: 400;
+      }
+
+      .metrics-source-link {
+        color: #ffffff !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        display: inline-block;
+      }
+
+      .metrics-source-link:hover {
+        color: #f3d25e !important;
+      }
+
+      .metrics-updated {
+        color: #5d6062;
+        font-size: 0.88rem;
+      }
+      .metrics-updated #ss-last-updated {
+        color: #5d6062;
+        font-weight: 600;
+      }
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 0.8rem;
+      @include glass-surface($blur: 6px, $trans: 0.18, $radius: 10px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      transition:
+        transform 180ms ease,
+        background-color 180ms ease;
+
+      position: relative;
+
+      .metric-value {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: var(--global-text-color);
+        letter-spacing: -0.02em;
+        margin-bottom: 0.2rem;
+      }
+
+      .metric-label {
+        font-size: 0.88rem;
+        color: var(--global-muted-color);
+      }
+
+      /* remove shadows on metric boxes */
+      box-shadow: none !important;
+
+      /* colored top accent (partial) */
+      &:before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 8px;
+        right: 8px;
+        height: 6px;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        pointer-events: none;
+        opacity: 0.95;
+      }
+
+      &:hover {
+        transform: translateY(-4px);
+      }
+    }
+
+    .metrics-meta {
+      margin-top: 0.7rem;
+      font-size: 0.85rem;
+      color: var(--global-muted-color);
+      text-align: right;
+    }
+    .metrics-loading {
+      margin-top: 0.6rem;
+      color: var(--global-muted-color);
+      font-style: italic;
+    }
+
+    @media (max-width: 760px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      text-align: center;
+      .metrics-meta {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .metrics-meta-section.is-left,
+      .metrics-meta-section.is-right {
+        text-align: center;
+      }
+    }
+  }
+}
+
+/* Minimal daily counter: small centered rectangular box with rounded corners and thin border */
+.daily-visitor-counter-wrap {
+  width: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  margin: 3.5rem 0 -2.5rem 0 !important;
+}
+
+.daily-visitor-counter {
+  text-align: center !important;
+
+  .daily-counter-box {
+    display: inline-block !important;
+    padding: 0.2rem 0.6rem !important;
+    border: 1px solid #43beaa !important;
+    background: transparent !important;
+    border-radius: 6px !important;
+    box-sizing: border-box !important;
+    line-height: 1 !important;
+  }
+
+  #daily-counter-number {
+    display: inline-block !important;
+    font-weight: 600 !important;
+    color: #43beaa !important;
+    font-size: 0.9rem !important;
+    min-width: 1.5rem !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* subtle loading state: dim number */
+  .daily-counter-box.loading #daily-counter-number {
+    opacity: 0.45 !important;
+  }
+}
+
+/* assign colors to the three metric boxes */
+.author-metrics-wrap #author-metrics .metric:nth-child(1):before {
+  background: #1f3c73;
+}
+.author-metrics-wrap #author-metrics .metric:nth-child(2):before {
+  background: #2c5ba8;
+}
+.author-metrics-wrap #author-metrics .metric:nth-child(3):before {
+  background: #638bc8;
+}
+
+// News
+.news-item {
+  color: var(--global-text-color); /* Imposta il colore del testo delle news */
+}
+
+.news-date-cell {
+  width: 20%;
+  color: var(--global-text-color);
+}
+
+.news-table-scrollable {
+  max-height: 60vw;
+}
+
+.news .table {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767px) {
+  .news .table tr {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--global-divider-color);
+  }
+
+  .news .table tr:last-child {
+    border-bottom: none;
+  }
+
+  .news .table th,
+  .news .table td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border-top: none;
+  }
+
+  .news-date-cell {
+    width: auto;
+    padding-bottom: 0.3rem !important;
+  }
+
+  .news-date {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--global-text-color-light);
+    letter-spacing: 0.01em;
+  }
+
+  .news-item,
+  .news-title {
+    line-height: 1.45;
+  }
+
+  .news-table-scrollable {
+    max-height: none;
+  }
+}
+
+// TODO: redefine content layout.
+
+/******************************************************************************
+ * Publications
+ ******************************************************************************/
+
+// TODO: redefine publications layout.
+
+/*****************************************************************************
+* Projects
+*****************************************************************************/
+
+// TODO: redefine projects layout.
+
+/******************************************************************************
+ * Footer
+ ******************************************************************************/
+
+.site-footer {
+  margin-top: auto; /* Spazio sopra il footer per spingerlo in fondo */
+  margin-bottom: 0; /* Nessuno spazio sotto il footer */
+  font-size: 0.5em; /* Dimensione del testo */
+  text-align: center; /* Testo centrato */
+  padding: 10px 0; /* Spaziatura interna */
+  background-color: #0f1114 !important; /* Solid background per footer */
+  box-shadow: none !important;
+  border: none !important;
+  width: 100%; /* Larghezza del footer */
+  flex-shrink: 0; /* Impedisci al footer di ridursi */
+}
+
+.footer-text {
+  font-size: 0.8em; /* Riduci la dimensione del testo del footer */
+}
+
+/******************************************************************************
+ * Bibliography
+ ******************************************************************************/
+
+.bibliography-abbr {
+  color: var(--global-text-color); /* Imposta il colore del testo per l'abbr */
+  font-weight: bold; /* Opzionale: rendi il testo in grassetto */
+}
+
+/* Force navbar to be part of document flow (not fixed) and remove body padding
+   that would be added for fixed navbars. This is a defensive override so that
+   even if vendor CSS adds `.fixed-top` or the body receives `fixed-top-nav`,
+   the navbar will scroll away and no extra top padding is applied. */
+#navbar,
+nav#navbar,
+.navbar {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  z-index: auto !important;
+}
+
+/* Remove the layout padding added for fixed navbars when we want non-fixed */
+body.fixed-top-nav {
+  padding-top: 0 !important;
+}
+
+/* Small top spacing for the "selected publications" title on mobile */
+@media (max-width: 576px) {
+  .selected-pubs-title {
+    margin-top: 8px;
+  }
+}
+
+/* Language switcher basic styles */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  margin-left: 0.5rem;
+  height: 100%;
+}
+.lang-current {
+  background: transparent;
+  border: none;
+  color: var(--global-text-color);
+  font-size: 1.05rem;
+  cursor: pointer;
+  padding: 0.15rem 0.4rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  /* remove default focus ring and use a subtle brightness change instead */
+  outline: none !important;
+  box-shadow: none !important;
+  transition:
+    filter 120ms ease,
+    transform 120ms ease;
+
+  &:hover {
+    filter: brightness(1.06);
+  }
+
+  &:focus,
+  &:active {
+    filter: brightness(1.1);
+    outline: none !important;
+    box-shadow: none !important;
+  }
+}
+.lang-options {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  background: var(--global-bg-color, #0f1114);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  border-radius: 6px;
+  padding: 0.25rem;
+  z-index: 1200;
+  display: none;
+}
+.lang-options.open {
+  display: block;
+}
+.lang-option {
+  display: block;
+  background: transparent;
+  border: none;
+  color: var(--global-text-color);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+}
+.lang-option:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Mobile-specific fixes: enlarge hamburger touch target and ensure navbar is on top */
+@media (max-width: 767px) {
+  /* Make the toggler easier to tap and keep it above other elements */
+  .navbar .navbar-toggler {
+    position: relative;
+    z-index: 1300 !important;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.4rem 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Ensure the navbar container doesn't sit under fixed elements */
+  #navbar,
+  nav#navbar,
+  .navbar {
+    z-index: 1299 !important;
+  }
+
+  /* Slight vertical nudge if the toggler is visually too high */
+  .navbar .navbar-toggler {
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+}
+
+/* Ensure language switch sits above the navbar toggler on small screens */
+@media (max-width: 767px) {
+  #lang-switch,
+  .lang-switch {
+    position: relative; /* ensure z-index takes effect */
+    z-index: 1400 !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Language options: on small screens show as horizontal row instead of vertical column */
+@media (max-width: 576px) {
+  .lang-options {
+    /* Center the popup in the viewport on very small screens */
+    position: fixed;
+    left: 45%;
+    right: auto;
+    transform: translateX(-50%);
+    top: 130px; /* moved slightly lower on mobile */
+    display: none; /* default hidden on mobile */
+    flex-direction: row;
+    gap: 0.25rem;
+    padding: 0.25rem 0.35rem;
+    white-space: nowrap;
+    overflow-x: auto;
+    min-width: 0; /* allow shrinking on narrow screens */
+    max-width: calc(100% - 32px); /* keep a margin from viewport edges */
+    width: auto;
+    box-sizing: border-box;
+    border-radius: 8px;
+    z-index: 1600;
+  }
+
+  .lang-option {
+    display: inline-block;
+    padding: 0.4rem 0.6rem;
+  }
+}
+
+/* Ensure language options inside collapsed mobile navbar are full-width and not absolutely positioned */
+@media (max-width: 767px) {
+  .navbar-collapse .nav-item .lang-options {
+    position: static !important;
+    display: none !important; /* hidden unless .open */
+    flex-direction: row;
+    width: 100% !important;
+    margin-top: 6px;
+    padding: 0.25rem 0.5rem !important;
+    box-sizing: border-box;
+    justify-content: center; /* center options inside the collapsed menu */
+  }
+
+  .navbar-collapse .nav-item .lang-option {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  /* Show horizontal language options inside the opened collapse only when explicitly opened */
+  .navbar-collapse .nav-item .lang-options.open {
+    display: flex !important;
+    justify-content: center !important;
+  }
+}
+
+/* Force the language popup to be viewport-centered on very small screens
+   regardless of its DOM parent (ignore toggle position). This overrides the
+   static rule above when width <= 576px so the popup appears centered. */
+@media (max-width: 576px) {
+  .navbar-collapse .nav-item .lang-options,
+  .lang-options {
+    position: fixed !important;
+    left: 45% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+    top: 130px !important;
+    display: none !important;
+    max-width: calc(100% - 24px) !important;
+    width: auto !important;
+    box-sizing: border-box !important;
+    z-index: 2000 !important;
+  }
+
+  .navbar-collapse .nav-item .lang-options.open,
+  .lang-options.open {
+    display: flex !important;
+    justify-content: center !important;
+  }
+}

@@ -1,0 +1,5 @@
+**/*.map
+**/*.min.css
+**/*.min.js
+assets/css/main.scss
+_sass/font-awesome/*.scss
