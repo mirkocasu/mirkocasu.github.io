@@ -35,7 +35,10 @@ title: resume
       <section>
         <h2>Selected publications</h2>
         {%- for k in cv.resume_publications %} {% bibliography --template cv_pub --group_by none --query @*[key={{ k }}] %} {%- endfor %}
-        <p class="more">Full list, with PDFs and code, at <a href="https://mirkocasu.github.io/publications/">mirkocasu.github.io/publications</a></p>
+        <p class="more">
+          29 publications in total, all listed in the <a href="https://mirkocasu.github.io/cv/">full CV</a>. Main papers, with PDFs and code, at
+          <a href="https://mirkocasu.github.io/publications/">mirkocasu.github.io/publications</a>
+        </p>
       </section>
 
       <section>

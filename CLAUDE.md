@@ -11,7 +11,7 @@ Jekyll with the al-folio theme, deployed to GitHub Pages by GitHub Actions on ev
 ## Where content lives
 
 - `_data/curriculum.yml`: single source for `/cv/` (academic) and `/cv/resume/` (two pages). Never duplicate its text in the templates.
-- `_bibliography/papers.bib`: all papers. `selected={true}` marks the homepage papers, but their order is the fixed key list in `_includes/selected_papers.liquid` (newest first), because jekyll-scholar ignores sort options. Keep both in sync. `cvtype={workshop}` moves an entry to the workshop section of the CV.
+- `_bibliography/papers.bib`: all papers. `selected={true}` marks the homepage papers, but their order is the fixed key list in `_includes/selected_papers.liquid` (newest first), because jekyll-scholar ignores sort options. Keep both in sync. `cvtype={workshop}` moves an entry to the workshop section of the CV. `cvonly={true}` hides an entry from `/publications/` but keeps it in the CV, which lists all papers.
 - `_news/`, `_posts/`, `_pages/about.md` (homepage text), `_data/socials.yml`.
 - `assets/pdf/` holds only the two CV PDFs.
 
