@@ -1,0 +1,520 @@
+<link rel="icon" href="/assets/img/favicon.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+  rel="stylesheet"
+>
+<style>
+  :root {
+    --ink: #16191d;
+    --ink-2: #3d434a;
+    --ink-3: #69717a;
+    --rule: #d9d5cc;
+    --paper: #ffffff;
+    --backdrop: #0c0b0c;
+    --accent: #2c6c67;
+    --accent-2: #85ced1;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    margin: 0;
+    background: var(--backdrop);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 9.6pt;
+    line-height: 1.45;
+    padding: 28px 16px 48px;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--accent);
+  }
+  p,
+  ul {
+    margin: 0;
+  }
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  /* toolbar (screen only) */
+  .toolbar {
+    max-width: 210mm;
+    margin: 0 auto 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #aab2ba;
+  }
+  .toolbar a {
+    color: #aab2ba;
+  }
+  .toolbar a:hover,
+  .toolbar a[aria-current] {
+    color: var(--accent-2);
+  }
+  .toolbar nav {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .toolbar .btn {
+    color: var(--backdrop);
+    background: var(--accent-2);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .toolbar .btn:hover {
+    color: var(--backdrop);
+    background: #9cdadd;
+  }
+
+  /* sheet */
+  .sheet {
+    max-width: 210mm;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 15mm 17mm 17mm;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  /* screen A4 pagination */
+  .pages-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+  .page-sheet {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 15mm 17mm 17mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .page-body {
+    flex: 1 1 auto;
+  }
+  .page-body > h2:first-child,
+  .page-body > h3:first-child {
+    margin-top: 0;
+  }
+  .page-footer {
+    position: absolute;
+    left: 17mm;
+    right: 17mm;
+    bottom: 6.5mm;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--sans);
+    font-size: 7.5pt;
+    color: #69717a;
+    pointer-events: none;
+  }
+  body.is-paginated > main.sheet {
+    display: none;
+  }
+
+  /* header */
+  .cv-head {
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 25pt;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .headline {
+    margin-top: 4px;
+    font-size: 11pt;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .contact {
+    margin-top: 7px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 0;
+    color: var(--ink-2);
+    font-size: 8.8pt;
+  }
+  .contact li:not(:last-child)::after {
+    content: "·";
+    margin: 0 7px;
+    color: var(--ink-3);
+  }
+  .contact a {
+    color: var(--ink-2);
+  }
+
+  /* sections */
+  h2 {
+    font-family: var(--sans);
+    font-size: 8.6pt;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 15px 0 6px;
+    padding-bottom: 3px;
+    border-bottom: 0.6pt solid var(--rule);
+    break-after: avoid;
+  }
+  h3 {
+    font-size: 7.8pt;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 11px 0 5px;
+    break-after: avoid;
+  }
+  .lede {
+    color: var(--ink-2);
+    text-align: justify;
+  }
+  .sub,
+  .bullets li,
+  .pub,
+  .more,
+  .skills li,
+  .rows li > span:first-child,
+  .entry-top > span:first-child {
+    text-align: justify;
+  }
+
+  /* entries: what on the left, when on the right */
+  .entry {
+    break-inside: avoid;
+  }
+  .entry + .entry {
+    margin-top: 8px;
+  }
+  .entry-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .entry-top b {
+    font-weight: 600;
+  }
+  .date {
+    flex: none;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .sub {
+    color: var(--ink-3);
+  }
+  .sub a {
+    color: var(--ink-3);
+    border-bottom: 0.5pt solid var(--rule);
+  }
+  .bullets {
+    margin-top: 3px;
+  }
+  .bullets li {
+    position: relative;
+    padding-left: 12px;
+  }
+  .bullets li + li {
+    margin-top: 2px;
+  }
+  .bullets li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 4px;
+    height: 1px;
+    background: var(--ink-3);
+  }
+  strong {
+    font-weight: 600;
+  }
+
+  /* one-line rows: text left, year right */
+  .rows li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: baseline;
+    break-inside: avoid;
+  }
+  .rows li + li {
+    margin-top: 3px;
+  }
+
+  /* publications */
+  .bibliography {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .pub {
+    margin-bottom: 6px;
+    break-inside: avoid;
+  }
+  .pub-title {
+    font-weight: 600;
+  }
+  .pub-meta {
+    color: var(--ink-2);
+  }
+  .pub-meta b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .pub-note {
+    color: var(--accent);
+    font-size: 8.8pt;
+  }
+  .status {
+    color: var(--accent);
+    font-weight: 500;
+  }
+  h2 + .more {
+    break-after: avoid;
+  }
+  .more {
+    margin-top: 6px;
+    color: var(--ink-3);
+  }
+  .more a {
+    border-bottom: 0.5pt solid var(--rule);
+  }
+
+  /* skills */
+  .skills li + li {
+    margin-top: 2px;
+  }
+  .skills b {
+    font-weight: 600;
+  }
+
+  .updated {
+    margin-top: 14px;
+    color: var(--ink-3);
+    font-size: 8pt;
+  }
+
+  @media (max-width: 760px) {
+    .pages-view {
+      display: none !important;
+    }
+    body.is-paginated > main.sheet {
+      display: block !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sheet {
+      padding: 22px 18px;
+    }
+    .entry-top,
+    .rows li {
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+
+  /* print: A4, running footer with name and page numbers */
+  @page {
+    size: A4;
+    margin: 15mm 17mm 17mm;
+    @bottom-left {
+      content: "Mirko Casu · {{ include.doc_label }}";
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #69717a;
+    }
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+      font-size: 7.5pt;
+      color: #69717a;
+    }
+  }
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .toolbar,
+    .pages-view {
+      display: none !important;
+    }
+    body.is-paginated > main.sheet {
+      display: block !important;
+    }
+    .sheet {
+      max-width: none;
+      padding: 0;
+      box-shadow: none;
+    }
+    a:hover {
+      color: inherit;
+    }
+  }
+</style>
+<script>
+  (function () {
+    const docLabel = {{ include.doc_label | jsonify }};
+
+    function measureMm(mm) {
+      const probe = document.createElement("div");
+      probe.style.cssText = "position:fixed;visibility:hidden;pointer-events:none;height:" + mm + "mm;width:1px;";
+      document.body.appendChild(probe);
+      const px = probe.getBoundingClientRect().height;
+      probe.remove();
+      return px;
+    }
+
+    function collectUnits(root) {
+      const units = [];
+      for (const child of Array.from(root.children)) {
+        if (child.tagName === "SECTION") {
+          for (const el of Array.from(child.children)) {
+            if (el.tagName === "H2" && el.classList.contains("bibliography")) continue;
+            if (el.tagName === "OL" && el.classList.contains("bibliography")) {
+              for (const li of Array.from(el.children)) {
+                units.push({ type: "list-item", listTag: "ol", listClass: "bibliography", node: li.cloneNode(true) });
+              }
+            } else if (el.tagName === "UL" && (el.classList.contains("rows") || el.classList.contains("skills"))) {
+              const cls = el.className;
+              for (const li of Array.from(el.children)) {
+                units.push({ type: "list-item", listTag: "ul", listClass: cls, node: li.cloneNode(true) });
+              }
+            } else {
+              const nextEl = el.nextElementSibling;
+              const keepWithNext =
+                el.tagName === "H2" ||
+                el.tagName === "H3" ||
+                (el.classList.contains("more") && nextEl && nextEl.tagName === "H3");
+              units.push({ type: "block", keepWithNext, node: el.cloneNode(true) });
+            }
+          }
+        } else {
+          units.push({ type: "block", keepWithNext: false, node: child.cloneNode(true) });
+        }
+      }
+      return units;
+    }
+
+    function appendUnit(body, unit) {
+      if (unit.type === "list-item") {
+        const last = body.lastElementChild;
+        if (last && last.tagName.toLowerCase() === unit.listTag && last.className === unit.listClass) {
+          last.appendChild(unit.node);
+          return { container: last, created: false, node: unit.node };
+        }
+        const list = document.createElement(unit.listTag);
+        list.className = unit.listClass;
+        list.appendChild(unit.node);
+        body.appendChild(list);
+        return { container: list, created: true, node: unit.node };
+      }
+      body.appendChild(unit.node);
+      return { container: body, created: false, node: unit.node };
+    }
+
+    function detachInserted(records) {
+      for (let i = records.length - 1; i >= 0; i--) {
+        const rec = records[i];
+        rec.node.remove();
+        if (rec.created && rec.container.children.length === 0) {
+          rec.container.remove();
+        }
+      }
+    }
+
+    function paginate() {
+      if (window.matchMedia("print").matches || window.matchMedia("(max-width: 760px)").matches) return;
+      const source = document.querySelector("body > main.sheet");
+      if (!source || document.querySelector(".pages-view")) return;
+
+      const maxContentHeight = measureMm(265); // A4 297mm - 15mm top - 17mm bottom
+      const units = collectUnits(source);
+      const container = document.createElement("div");
+      container.className = "pages-view";
+      source.after(container);
+      document.body.classList.add("is-paginated");
+
+      const pages = [];
+      function newPage() {
+        const sheet = document.createElement("section");
+        sheet.className = "sheet page-sheet";
+        const body = document.createElement("div");
+        body.className = "page-body";
+        const footer = document.createElement("div");
+        footer.className = "page-footer";
+        sheet.appendChild(body);
+        sheet.appendChild(footer);
+        container.appendChild(sheet);
+        pages.push({ sheet, body, footer });
+        return body;
+      }
+
+      let body = newPage();
+      let i = 0;
+      while (i < units.length) {
+        // Group consecutive headings with the first content unit that follows
+        const group = [units[i]];
+        while (group[group.length - 1].keepWithNext && i + 1 < units.length) {
+          i++;
+          group.push(units[i]);
+        }
+        const hadContent = body.children.length > 0;
+        const inserted = group.map((u) => appendUnit(body, u));
+        if (hadContent && body.scrollHeight > maxContentHeight + 1) {
+          detachInserted(inserted);
+          body = newPage();
+          group.forEach((u) => appendUnit(body, u));
+        }
+        i++;
+      }
+
+      const total = pages.length;
+      pages.forEach((p, idx) => {
+        p.footer.innerHTML =
+          "<span>Mirko Casu · " + docLabel + "</span><span>" + (idx + 1) + " / " + total + "</span>";
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(paginate);
+      } else {
+        paginate();
+      }
+    });
+  })();
+</script>
