@@ -6,4 +6,4 @@ related_posts: false
 lang: en
 ---
 
-My [multimodal](https://huggingface.co/collections/m1rkocasu/apertus-v15-8b-mlx) and [text-only](https://huggingface.co/collections/m1rkocasu/apertus-v15-8b-text-mlx) MLX builds of Apertus v1.5 8B are featured in the official Apertus [MLX](https://apertus-ai.org/docs/guides/mlx/) and [LM Studio](https://apertus-ai.org/docs/user/lmstudio/#installation) guides.
+My [multimodal](https://huggingface.co/collections/m1rkocasu/apertus-v15-8b-mlx) and [text-only](https://huggingface.co/collections/m1rkocasu/apertus-v15-8b-text-mlx) MLX builds of Apertus v1.5 8B are featured in the [official Apertus MLX guide](https://apertus-ai.org/docs/guides/mlx/).
