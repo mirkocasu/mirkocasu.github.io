@@ -1,0 +1,6 @@
+**/*.map
+**/*.min.css
+**/*.min.js
+assets/css/main.scss
+_sass/font-awesome/*.scss
+googlecf54dae457b5dd48.html

@@ -1,0 +1,194 @@
+# Content shared by the academic CV (/cv/) and the two-page resume (/cv/resume/).
+# Publications come from _bibliography/papers.bib; this file only adds what the bib does not hold.
+# After editing, run bin/build_cv.sh to rebuild both PDFs.
+
+updated: December 2026
+
+name: Mirko Casu
+headline: AI Research Engineer · Psychologist
+
+contact:
+  - label: mirko.casu@phd.unict.it
+    url: mailto:mirko.casu@phd.unict.it
+  - label: Website
+    url: https://mirkocasu.github.io
+  - label: GitHub
+    url: https://github.com/mirkocasu
+  - label: Hugging Face
+    url: https://huggingface.co/m1rkocasu
+  - label: Google Scholar
+    url: https://scholar.google.com/citations?user=zpZZ3X4AAAAJ
+  - label: ORCID
+    url: https://orcid.org/0000-0001-6975-2241
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/m1rkocasu
+
+# Academic CV: one line of research interests instead of a summary.
+interests: >-
+  Language models and AI agents and their effects on mental health and human safety;
+  bias in human and machine judgement; human perception of synthetic media; AI for clinical psychology.
+
+# Resume: a short profile for readers outside academia.
+summary: >-
+  AI research engineer and psychologist, finishing a PhD in Computer Science at the University of
+  Catania. Builds and evaluates AI systems that observe, imitate or judge human behaviour: bias in LLM judges
+  (EACL 2027), synthetic-media forensics (NeurIPS 2026), and wearable and conversational AI for mental health.
+  Currently at Eternal Tech; visiting researcher at EPFL in 2025–26; first-author work referenced by
+  INTERPOL, the UK Parliament and the French Ministry of Culture.
+
+education:
+  - degree: PhD, Computer Science
+    institution: University of Catania
+    status: defence pending
+    dates: 2023 – 2026
+    notes:
+      - "Thesis: <em>Human Behaviour as Target and Medium of Artificial Intelligence in Clinical and Forensic Contexts</em>"
+      - Advisor Prof. Sebastiano Battiato · co-advisor Prof. Pasquale Caponnetto · <a href="https://iplab.dmi.unict.it/">IPLab</a>
+  - degree: MSc, Clinical Psychology
+    institution: University of Catania
+    dates: 2020 – 2023
+    notes:
+      - cum laude · thesis on a smoking-cessation app, published in <em>BMC Psychology</em>
+  - degree: BSc, Psychological Sciences
+    institution: University of Sassari
+    dates: 2015 – 2019
+    notes:
+      - Thesis on video games, violence, rehabilitation and addiction
+
+experience:
+  - role: AI Research Engineer
+    org: <a href="https://www.eternaltech.ai/">Eternal Tech</a>
+    place: Acireale, Italy
+    dates: Sep 2026 – Present
+    host: Company building AI infrastructure for digital identity, persistent memory and intelligent agents
+    bullets:
+      - Design the evaluation methodology and criteria for a proprietary AI technology, and build the benchmarking system that applies them
+      - Analyse the technology's architecture and write the scientific manuscript reporting its evaluation
+  - role: Visiting Doctoral Researcher
+    org: <a href="https://www.epfl.ch/labs/mints/">MINTS Lab</a>, EPFL
+    place: Lausanne, Switzerland
+    dates: Oct 2025 – Mar 2026
+    host: Host Prof. Andrea Cavallaro
+    bullets:
+      - Ran the first controlled evaluation of <strong>diffusion and autoregressive LLMs as automated judges</strong> across nine biases, introducing paradigm bias (EACL 2027)
+      - Analysed conversational trajectories between people and AI assistants
+  - role: PhD Researcher
+    org: <a href="https://iplab.dmi.unict.it/">IPLab</a>, University of Catania
+    place: Catania, Italy
+    dates: Aug 2023 – Jul 2026
+    host: <a href="https://samothrace.eu/">SAMOTHRACE</a> project · AI for wearables and cognitive bias in forensics
+    bullets:
+      - Built <strong>ORION</strong>, an end-to-end pipeline that detects smoking episodes from wrist motion sensors (manuscript under review)
+      - Introduced and empirically validated the <strong>impostor bias</strong> in human detection of AI-generated images (746 participants; accuracy at chance, 47–55.5%)
+      - Co-built two forensic benchmarks, <strong>WILD</strong> (20,000 images, 20 generators) and <strong>SynthForensics</strong> (20,445 videos, 15 generators; NeurIPS 2026), on which state-of-the-art detectors drop 27 AUC points on average
+      - Co-developed an <strong>on-device autism screening</strong> pipeline from children's gaze, distilled into a 1.6M-parameter model running offline on Android
+      - Led scoping reviews on AI chatbots for mental health, wearable smoking detection (49 studies, <em>IEEE JBHI</em>) and AI in eating disorders (7,545 records prioritized by an LLM)
+
+licensure:
+  - title: Licensed Psychologist
+    detail: Order of Psychologists of Sicily, Section A, reg. no. 12260
+    dates: since Sep 2024
+
+# Short venue acronyms used in the CV and Resume (falls back to bib abbr).
+cv_venues:
+  casu-etal-2027-diffusion: EACL
+  leotta2026synthforensicsmultigeneratorbenchmarkdetecting: NeurIPS
+  bongini2025wildnewinthewildimage: IJCNN
+  cassia2025deepfakeforensicanalysissource: IEEE MetroXRAINE
+  10.1145/3746027.3761983: ACM MM
+  "11715963": IEEE OJCS
+  GIUSTI2026116594: KBS
+  CASU2026100963: CHBR
+  "10918742": IEEE JBHI
+  https://doi.org/10.1155/hbe2/9977058: HBET
+  CASU2024301795: FSIDI
+  app14135889: Appl. Sci.
+  caponnetto2023user: BMC Psych.
+
+# Extra notes on bib entries, keyed by citation key.
+pub_notes:
+  casu-etal-2027-diffusion:
+    status: Accepted, to appear
+    impact: 13.5% acceptance rate; introduced paradigm bias; open code and data
+  leotta2026synthforensicsmultigeneratorbenchmarkdetecting:
+    status: Accepted, to appear
+  CASU2024301795:
+    impact: Introduced the impostor bias; referenced by INTERPOL (Project SynthWave) and the French Ministry of Culture (CSPLA)
+  app14135889:
+    impact: Cited in UK Parliament POSTnote 737; most-cited paper (300+ citations)
+  https://doi.org/10.1155/hbe2/9977058:
+    impact: 746 participants; open data and code
+
+# Resume: selected publications, in this order.
+resume_publications:
+  - casu-etal-2027-diffusion
+  - leotta2026synthforensicsmultigeneratorbenchmarkdetecting
+  - "11715963"
+  - https://doi.org/10.1155/hbe2/9977058
+  - app14135889
+  - CASU2024301795
+
+book_chapters:
+  - title: "Sistemi di IA ad alto rischio di cui all'Articolo 6, Paragrafo 2 [High-risk AI systems under Article 6(2) of the EU AI Act]"
+    url: https://hdl.handle.net/20.500.11771/41878
+    authors: <b>M. Casu</b>, A. Di Pierno, O. Pontorno, I. Zangara, L. Guarnera, S. Battiato, D. Curtotti
+    venue: In <em>AI Act e Legge nazionale sull'Intelligenza Artificiale</em>, Giuffrè
+    year: 2026
+
+under_review:
+  - title: ORION, smoking-episode detection from wrist motion sensors
+    venue: Manuscript under review
+
+open_source:
+  - name: Apertus 1.5 8B for Apple silicon
+    url: https://huggingface.co/collections/m1rkocasu/apertus-v15-8b-mlx
+    year: 2026
+    detail: 12 MLX quantizations (text and multimodal) of the Swiss open LLM, featured in the <a href="https://apertus-ai.org/docs/guides/mlx/">official Apertus MLX guide</a>
+  - name: LLaDA 2 diffusion LLMs
+    url: https://huggingface.co/m1rkocasu
+    year: 2026
+    detail: 4 quantizations of LLaDA 2.1-flash and 2.2-mini, in MLX for Apple silicon and NVFP4 for NVIDIA GPUs
+  - name: ASD Screening Android app
+    url: https://github.com/spatam/ASD-Screening-Android-APP
+    year: 2026
+    detail: Open-source Android app, distilled models and training code for the IEEE OJCS paper (Apache-2.0)
+  - name: A (Mid)journey dataset
+    url: https://huggingface.co/datasets/m1rkocasu/a-mid-journey-through-reality
+    year: 2025
+    detail: 75 stimuli and 11,170 human judgements, with Grad-CAM maps
+
+service:
+  - year: "2026"
+    what: <strong>Session Chair</strong>, Technical Session 6, IEEE ICAISF 2026, Catania
+  - year: "2025"
+    what: <strong>Track Co-Chair</strong>, DFF-2025 Deepfake Forensics Workshop, ACM Multimedia 2025
+  - year: "2025"
+    what: <strong>Dataset Committee</strong>, AADD-2025 challenge (13 teams), ACM Multimedia 2025
+  - year: "2025"
+    what: <strong>Lead Organizer</strong>, FHDA challenge, IEEE MetroXRAINE 2025
+  - year: 2024 – 2026
+    what: <strong>Staff and participant</strong>, IFOSS Forensics Summer School (3 editions)
+
+talks:
+  - year: "2025"
+    what: <strong>Psychedelic simulation in virtual reality</strong>, DigiTales webinar, host Prof. Steffen Moritz
+  - year: "2025"
+    what: <strong>WILD dataset</strong>, VERIMEDIA Workshop at IJCNN 2025, Rome
+  - year: "2024"
+    what: <strong>Digital and mobile health for smoking detection</strong>, Global Forum on Nicotine, Warsaw
+  - year: "2024"
+    what: <strong>Smartwatch-based dual-diagnosis project</strong>, AIP Clinical and Dynamic Psychology Congress
+  - year: "2024"
+    what: <strong>AI for smoke-free living through wearables</strong>, European Conference of Digital Psychology
+  - year: "2024"
+    what: <strong>Impostor bias</strong> (poster), Psicologia in Cantiere, Palermo
+
+skills:
+  - group: Machine learning &amp; LLMs
+    items: Python, PyTorch, Hugging Face, MLX, fine-tuning, quantization (FP8, GGUF, MLX, MXFP4, NVFP4), knowledge distillation, RAG, ASR, explainability (Grad-CAM)
+  - group: Evaluation &amp; AI systems
+    items: benchmark design, LLM &amp; agent evaluation, safety and bias auditing, on-device deployment, FastAPI, Docker
+  - group: Psychology &amp; human research
+    items: cognitive bias evaluation, psychometrics, psychological assessment, experimental design, mixed methods, inferential statistics, PRISMA scoping reviews, wearables &amp; VR
+
+languages: Italian (native) · English (C1, IELTS Academic 7.0)
