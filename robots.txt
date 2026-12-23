@@ -1,0 +1,59 @@
+# Traditional search engines & AI search / retrieval crawlers explicitly allowed.
+# AI-readable research summaries:
+#   https://mirkocasu.github.io/llms.txt
+#   https://mirkocasu.github.io/llms-full.txt
+# Structured JSON-LD publication catalog:
+#   https://mirkocasu.github.io/publications/papers.json
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mirkocasu.github.io/sitemap.xml
