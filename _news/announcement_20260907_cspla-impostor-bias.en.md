@@ -6,4 +6,4 @@ related_posts: false
 lang: en
 ---
 
-Our [GenAI mirage](https://doi.org/10.1016/j.fsidi.2024.301795) paper and the _Impostor Bias_ have been cited in the French Ministry of Culture's [CSPLA report on AI deepfakes](https://www.culture.gouv.fr/mc/content/download/394095/pdf_file/Rapport%20hypertrucages%20final.pdf?inLanguage=fre-FR&version=4#page=63) (pp. 63–64).
+Our [GenAI mirage](https://doi.org/10.1016/j.fsidi.2024.301795) paper and the _Impostor Bias_ have been cited in the French Ministry of Culture's [CSPLA report on AI deepfakes](https://www.culture.gouv.fr/nous-connaitre/organisation-du-ministere/conseil-superieur-de-la-propriete-litteraire-et-artistique-cspla/travaux-et-publications-du-cspla/rapports-de-mission/mission-relative-aux-enjeux-pour-les-secteurs-culturels-et-creatifs-des-hypertrucages-generes-ou-manipules-par-l-intelligence-artificielle) (pp. 63–64).
