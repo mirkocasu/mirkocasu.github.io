@@ -25,3 +25,5 @@ jobs:
         run: npm ci
       - name: Prettier Check 🔎
         run: npx prettier . --check
+      - name: Check social icons 🖼️
+        run: python3 bin/check_icons.py
